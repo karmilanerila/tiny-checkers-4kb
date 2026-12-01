@@ -8,7 +8,7 @@ for i in range(32):
 O=(0,0,0,1,1)
 M=tuple(100+8*(i>>2)+(8 if i<4 else 0) for i in range(32))
 K=tuple(300+2*((i>>2) if (i>>2)<4 else 7-(i>>2)) for i in range(32))
-B=[30000];D=[0];T={}
+B=[30000];D=[0];T={};Y={}
 class C(Exception):pass
 def c(b,s,i,w,p,o):
  x=b[i];f=0
@@ -64,12 +64,16 @@ def S(b,s,e,a,f,g):
  if e<=0 and not z:return E(b,s)
  if t in m:m.remove(t);m.insert(0,t)
  else:m.sort(key=q,reverse=True)
+ y=Y.get(g)
+ if y and y in m:m.remove(y);m.insert(1 if t else 0,y)
  o=a;v=-100000;h=m[0]
  for n in m:
   p,w=d(b,s,n);v2=-S(b,1-s,e-1,-f,-a,g+1);U(b,n,p,w)
   if v2>v:v=v2;h=n
   if v2>a:a=v2
-  if a>=f:break
+  if a>=f:
+   if not q(n):Y[g]=n
+   break
  T[k]=(e,-1 if v<=o else 1 if v>=f else 0,v,h);return v
 def A(b,s):
  m,_=G(b,s)
