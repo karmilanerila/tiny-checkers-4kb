@@ -101,10 +101,15 @@ def main():
   g=H("/game",{})
   if g.get("status")=="done":return
   while g.get("status")=="your_move":
-   b,s=R(g["position"]);mv="".join(P(i) for i in A(b,s))
+   b,s=R(g["position"])
+   try:mv="".join(P(i) for i in A(b,s))
+   except Exception:mv=(g.get("legal_moves") or [""])[0]
+   if not mv:return
    try:g=H("/move",{"game":g["game"],"move":mv})
-   except Exception:
-    l=g.get("legal_moves") or []
-    if not l:return
-    g=H("/move",{"game":g["game"],"move":l[0]})
+   except Exception as e:
+    if getattr(e,"code",0)!=400:g=H("/game",{});continue
+    for v in g.get("legal_moves") or []:
+     try:g=H("/move",{"game":g["game"],"move":v});break
+     except Exception:pass
+    else:return
 if __name__=="__main__":main()
