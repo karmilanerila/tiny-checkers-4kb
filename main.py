@@ -8,7 +8,7 @@ for i in range(32):
 O=(0,0,0,1,1)
 M=tuple(100+8*(i>>2)+(8 if i<4 else 0) for i in range(32))
 K=tuple(300+2*((i>>2) if (i>>2)<4 else 7-(i>>2)) for i in range(32))
-B=[30000];D=[0];T={};Y={}
+B=[12000];D=[0];T={};Y={}
 class C(Exception):pass
 def c(b,s,i,w,p,o):
  x=b[i];f=0
@@ -81,6 +81,7 @@ def A(b,s):
  D[0]=0;h=m[0]
  try:
   for e in range(1,15):
+   if h in m:m.remove(h);m.insert(0,h)
    a=-100000;r=None
    for n in m:
     p,w=d(b,s,n);v=-S(b,1-s,e-1,-100000,-a,1);U(b,n,p,w)
